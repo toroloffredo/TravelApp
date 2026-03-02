@@ -25,17 +25,8 @@ class MainActivity : AppCompatActivity(), OnMapReadyCallback {
     override fun onMapReady(googleMap: GoogleMap) {
         mMap = googleMap
 
-        // Default starting point: Munich
         val munich = LatLng(48.1351, 11.5820)
-
-        // Add a simple marker
-        mMap.addMarker(
-            MarkerOptions()
-                .position(munich)
-                .title("Marker in Munich")
-        )
-
-        // Move the camera to Munich with a zoom level of 10
+        mMap.addMarker(MarkerOptions().position(munich).title("Marker in Munich"))
         mMap.moveCamera(CameraUpdateFactory.newLatLngZoom(munich, 10f))
     }
 }
