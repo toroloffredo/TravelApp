@@ -1,10 +1,17 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ripple xmlns:android="http://schemas.android.com/apk/res/android"
-    android:color="#BDBDBD"> <!-- This is the color of the ripple effect -->
-    <item android:id="@android:id/mask">
-        <shape android:shape="rectangle">
-            <solid android:color="@android:color/black" />
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- The color-changing background (white or green), drawn first -->
+    <item android:drawable="@drawable/city_button_selector" />
+
+    <!-- The shadow gradient, drawn on top -->
+    <item android:height="6dp" android:gravity="top">
+        <shape>
+            <gradient
+                android:angle="270"
+                android:startColor="@color/button_shadow"
+                android:endColor="@android:color/transparent" />
         </shape>
     </item>
-    <item android:drawable="@drawable/city_button_selector" />
-</ripple>
+
+</layer-list>
