@@ -8,10 +8,19 @@
     tools:context=".MainActivity">
 
     <!-- Main content area -->
+
+    <!-- This is the navigation menu that will slide out -->
     <androidx.coordinatorlayout.widget.CoordinatorLayout
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:fitsSystemWindows="true">
+
+        <androidx.fragment.app.FragmentContainerView
+            android:id="@+id/map"
+            android:name="com.google.android.gms.maps.SupportMapFragment"
+            android:layout_width="match_parent"
+            android:layout_height="836dp"
+            app:layout_behavior="@string/appbar_scrolling_view_behavior" />
 
         <com.google.android.material.appbar.AppBarLayout
             android:layout_width="match_parent"
@@ -57,16 +66,11 @@
         </com.google.android.material.appbar.AppBarLayout>
 
         <!-- The Map -->
-        <androidx.fragment.app.FragmentContainerView
-            android:id="@+id/map"
-            android:name="com.google.android.gms.maps.SupportMapFragment"
-            android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            app:layout_behavior="@string/appbar_scrolling_view_behavior" />
+
+        <include layout="@layout/bottom_sheet_locations" />
 
     </androidx.coordinatorlayout.widget.CoordinatorLayout>
 
-    <!-- This is the navigation menu that will slide out -->
     <com.google.android.material.navigation.NavigationView
         android:id="@+id/nav_view"
         android:layout_width="wrap_content"

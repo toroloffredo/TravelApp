@@ -2,6 +2,8 @@ package com.example.travelapp
 
 import android.os.Bundle
 import android.widget.Button
+import android.widget.LinearLayout
+import android.widget.TextView
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.ActionBarDrawerToggle
 import androidx.appcompat.app.AppCompatActivity
@@ -13,6 +15,7 @@ import com.google.android.gms.maps.OnMapReadyCallback
 import com.google.android.gms.maps.SupportMapFragment
 import com.google.android.gms.maps.model.LatLng
 import com.google.android.gms.maps.model.MarkerOptions
+import com.google.android.material.bottomsheet.BottomSheetBehavior
 
 class MainActivity : AppCompatActivity(), OnMapReadyCallback {
 
@@ -20,6 +23,8 @@ class MainActivity : AppCompatActivity(), OnMapReadyCallback {
     private lateinit var drawerLayout: DrawerLayout
     private lateinit var munichButton: Button
     private lateinit var augsburgButton: Button
+    private lateinit var locationsButton: TextView // Changed from Button to TextView
+    private lateinit var bottomSheetBehavior: BottomSheetBehavior<LinearLayout>
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -40,19 +45,34 @@ class MainActivity : AppCompatActivity(), OnMapReadyCallback {
             .findFragmentById(R.id.map) as SupportMapFragment
         mapFragment.getMapAsync(this)
 
+        setupBottomSheet()
+
         // --- City Button Setup ---
         munichButton = findViewById(R.id.button_munich)
         augsburgButton = findViewById(R.id.button_augsburg)
 
         munichButton.setOnClickListener {
-            selectCity(it as Button)
+            selectCity(it)
         }
         augsburgButton.setOnClickListener {
-            selectCity(it as Button)
+            selectCity(it)
         }
     }
 
-    private fun selectCity(selectedButton: Button) {
+    private fun setupBottomSheet() {
+        val bottomSheet: LinearLayout = findViewById(R.id.bottom_sheet)
+        bottomSheetBehavior = BottomSheetBehavior.from(bottomSheet)
+        locationsButton = findViewById(R.id.button_locations)
+
+        // Set the peek height to match the button's height
+        locationsButton.post {
+            bottomSheetBehavior.peekHeight = locationsButton.height
+        }
+
+        // We'll add click logic here later
+    }
+
+    private fun selectCity(selectedButton: android.view.View) {
         // Update button visual state
         munichButton.isSelected = (selectedButton.id == R.id.button_munich)
         augsburgButton.isSelected = (selectedButton.id == R.id.button_augsburg)
