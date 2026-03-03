@@ -7,21 +7,23 @@
     android:layout_height="match_parent"
     tools:context=".MainActivity">
 
-    <!-- This is your main screen content -->
-    <LinearLayout
+    <!-- Main content area -->
+    <androidx.coordinatorlayout.widget.CoordinatorLayout
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:orientation="vertical">
+        android:fitsSystemWindows="true">
 
         <com.google.android.material.appbar.AppBarLayout
             android:layout_width="match_parent"
-            android:layout_height="wrap_content">
+            android:layout_height="wrap_content"
+            android:theme="@style/Theme.AppCompat.Light">
 
             <androidx.appcompat.widget.Toolbar
                 android:id="@+id/toolbar"
                 android:layout_width="match_parent"
                 android:layout_height="?attr/actionBarSize"
-                android:background="@android:color/white">
+                android:background="@android:color/white"
+                app:contentInsetStart="0dp">
 
                 <LinearLayout
                     android:layout_width="match_parent"
@@ -30,27 +32,28 @@
 
                     <Button
                         android:id="@+id/button_munich"
-                        style="?android:attr/borderlessButtonStyle"
                         android:layout_width="0dp"
                         android:layout_height="match_parent"
                         android:layout_weight="1"
+                        android:background="@drawable/city_button_background"
                         android:text="Munich"
-                        android:textColor="@android:color/black"
-                        android:textSize="25sp" />
+                        android:textColor="@color/city_button_text_color_selector"
+                        android:textSize="25sp"
+                        app:backgroundTint="@null" />
 
                     <Button
                         android:id="@+id/button_augsburg"
-                        style="?android:attr/borderlessButtonStyle"
                         android:layout_width="0dp"
                         android:layout_height="match_parent"
-                        android:layout_weight="1.2"
+                        android:layout_weight="1"
+                        android:background="@drawable/city_button_background"
                         android:text="Augsburg"
-                        android:textColor="@android:color/black"
-                        android:textSize="25sp" />
+                        android:textColor="@color/city_button_text_color_selector"
+                        android:textSize="25sp"
+                        app:backgroundTint="@null" />
                 </LinearLayout>
 
             </androidx.appcompat.widget.Toolbar>
-
         </com.google.android.material.appbar.AppBarLayout>
 
         <!-- The Map -->
@@ -58,15 +61,17 @@
             android:id="@+id/map"
             android:name="com.google.android.gms.maps.SupportMapFragment"
             android:layout_width="match_parent"
-            android:layout_height="match_parent" />
+            android:layout_height="match_parent"
+            app:layout_behavior="@string/appbar_scrolling_view_behavior" />
 
-    </LinearLayout>
+    </androidx.coordinatorlayout.widget.CoordinatorLayout>
 
     <!-- This is the navigation menu that will slide out -->
     <com.google.android.material.navigation.NavigationView
         android:id="@+id/nav_view"
         android:layout_width="wrap_content"
         android:layout_height="match_parent"
-        android:layout_gravity="start" />
+        android:layout_gravity="start"
+        android:fitsSystemWindows="true" />
 
 </androidx.drawerlayout.widget.DrawerLayout>
